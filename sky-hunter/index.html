@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Sky Hunter: Elite</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+
+  <!-- START MENU -->
+  <div id="start-menu" class="screen active">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <div class="logo-container">
+        <div class="logo-line top"></div>
+        <h1 class="logo-title">SKY<br/><span>HUNTER</span></h1>
+        <div class="logo-badge">ELITE</div>
+        <div class="logo-line bottom"></div>
+      </div>
+      <p class="tagline">Precision. Reflexes. Domination.</p>
+      <button id="play-btn" class="btn-primary">
+        <span class="btn-inner">PLAY NOW</span>
+        <div class="btn-glow"></div>
+      </button>
+      <div class="controls-hint">
+        <span>🖱 Mouse / Tap to aim & shoot</span>
+      </div>
+    </div>
+    <div class="version-tag">v2.0 ELITE</div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="screen hidden">
+    <div class="hud-top">
+      <div class="hud-block score-block">
+        <div class="hud-label">SCORE</div>
+        <div id="score-display" class="hud-value">0</div>
+      </div>
+      <div class="hud-center-block">
+        <div id="combo-display" class="combo-text hidden">x<span id="combo-count">1</span></div>
+        <div id="wave-display" class="wave-text">WAVE 1</div>
+      </div>
+      <div class="hud-block ammo-block">
+        <div class="hud-label">AMMO</div>
+        <div id="ammo-display" class="hud-value ammo-val">10</div>
+      </div>
+    </div>
+
+    <!-- Power-ups active -->
+    <div id="powerup-bar" class="powerup-bar hidden">
+      <div id="powerup-label" class="powerup-label"></div>
+      <div id="powerup-timer-bar" class="powerup-timer-bar"><div id="powerup-fill" class="powerup-fill"></div></div>
+    </div>
+
+    <!-- Crosshair -->
+    <div id="crosshair" class="crosshair">
+      <div class="ch-top"></div>
+      <div class="ch-right"></div>
+      <div class="ch-bottom"></div>
+      <div class="ch-left"></div>
+      <div class="ch-dot"></div>
+    </div>
+
+    <!-- Reload indicator -->
+    <div id="reload-indicator" class="reload-indicator hidden">
+      <div class="reload-text">RELOADING</div>
+      <div class="reload-bar"><div id="reload-fill" class="reload-fill"></div></div>
+    </div>
+
+    <!-- Hit marker flash -->
+    <div id="hit-marker" class="hit-marker hidden"></div>
+    <!-- Kill feed -->
+    <div id="kill-feed" class="kill-feed"></div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="gameover-screen" class="screen hidden">
+    <div class="go-content">
+      <div class="go-title-wrap">
+        <div class="go-line"></div>
+        <h2 class="go-title">MISSION COMPLETE</h2>
+        <div class="go-line"></div>
+      </div>
+      <div class="go-stats">
+        <div class="go-stat"><span class="go-stat-label">FINAL SCORE</span><span id="go-score" class="go-stat-val">0</span></div>
+        <div class="go-stat"><span class="go-stat-label">BIRDS DOWN</span><span id="go-birds" class="go-stat-val">0</span></div>
+        <div class="go-stat"><span class="go-stat-label">BEST COMBO</span><span id="go-combo" class="go-stat-val">x1</span></div>
+        <div class="go-stat"><span class="go-stat-label">WAVES</span><span id="go-waves" class="go-stat-val">1</span></div>
+      </div>
+      <button id="restart-btn" class="btn-primary">
+        <span class="btn-inner">PLAY AGAIN</span>
+        <div class="btn-glow"></div>
+      </button>
+    </div>
+  </div>
+
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Three.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
